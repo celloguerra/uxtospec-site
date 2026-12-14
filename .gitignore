@@ -1,0 +1,12 @@
+# Build output
+dist/
+
+# Node
+node_modules/
+*.log
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

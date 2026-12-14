@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Builds the website into website/dist (or the folder given as the first argument).
+// Builds the site into dist/ (or the folder given as the first argument).
 // No dependencies: the page is a template filled from content/<lang>.json.
 //
-//   node website/build.mjs [out-dir]
+//   node build.mjs [out-dir]
 
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'

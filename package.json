@@ -1,0 +1,14 @@
+{
+  "name": "uxtospec-site",
+  "private": true,
+  "description": "uxtospec.org: the UXtoSpec site and blog.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,13 +1,16 @@
 # uxtospec.org
 
 The UXtoSpec website: a short, visual story of the project, one pixel-art scene per scroll step.
-Plain HTML, CSS and JavaScript, no dependencies. It is not part of the npm package.
+Plain HTML, CSS and JavaScript, no dependencies.
+
+The method, the CLI and the npm package live in [celloguerra/uxtospec](https://github.com/celloguerra/uxtospec). This repository holds only the public site. Its history up to the move comes from the `website/` folder of that repository.
 
 ## Build and preview
 
 ```
-node website/build.mjs                  # writes website/dist/
-cd website/dist && python3 -m http.server 8000
+npm test                                # checks the build and every scene
+npm run build                           # writes dist/
+cd dist && python3 -m http.server 8000
 ```
 
 Open http://localhost:8000. The page uses JavaScript modules, so open it through a server, not as a file.
@@ -41,18 +44,20 @@ English only for now. A `/pt` version needs a `content/pt-BR.json` and a build l
 
 ## Publishing (one-time setup by the owner)
 
-Every push to `main` that touches `website/` runs `.github/workflows/pages.yml`, which builds the site and deploys it with GitHub Pages.
+Every push to `main` runs `.github/workflows/pages.yml`, which tests and builds the site and deploys it with GitHub Pages.
 
 1. **Repository › Settings › Pages:** set **Source** to **GitHub Actions**. Set **Custom domain** to `uxtospec.org`. After the DNS check passes, tick **Enforce HTTPS**.
 2. **DNS provider**, for `uxtospec.org`:
    - Four `A` records for the root domain (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
    - A `CNAME` record for `www` pointing to `celloguerra.github.io`.
 3. **GitHub account › Settings › Pages:** add and verify `uxtospec.org`, so no other account can claim it.
-4. Run the workflow once (Actions › pages › Run workflow), or push a change under `website/`.
+4. Run the workflow once (Actions › pages › Run workflow), or push to `main`.
+
+A custom domain belongs to one Pages site at a time: before setting it here, remove it from any other repository.
 
 The personal site (celoguerra.com.br) is a separate Pages repository and is not affected.
 
-`.github/CODEOWNERS` lists the owner for `website/`. For it to require a review, turn on **Require review from Code Owners** in the branch protection rule for `main`.
+`.github/CODEOWNERS` lists the owner for the whole repository. For it to require a review, turn on **Require review from Code Owners** in the branch protection rule for `main`.
 
 ## Open questions
 
